@@ -1,0 +1,128 @@
+{
+  "edicao": "R6 pública, revisão 2",
+  "fonte_commit": "764699d84d720efd6b08b746c1a95662887a4b17",
+  "zip_sha256": "2caea446bf716f1aedcb0c44727c007a0c9f5e452f030bfc15b45ca63603bedd",
+  "manifesto_sha256": "acfb1167060e0d76c3ef5511d9ae49582d22405f4a92cb1fda805cc794891896",
+  "actions": "https://github.com/renatoemydio/Estudio-Exempla-Publico/actions/runs/46148491450",
+  "provas": {
+    "IN-04": {
+      "windows": "Microsoft Windows Server 2025 Datacenter",
+      "dpapi": {
+        "identidades_distintas": true,
+        "credencial_do_primeiro_lida": true,
+        "segundo_leu_arquivo_cifrado": true,
+        "segundo_recusou_credencial_do_primeiro": true,
+        "segundo_reabriu_credencial_propria": true,
+        "segredos_no_arquivo": false
+      }
+    },
+    "PS-03": {
+      "volume": {
+        "imagem_digest": "mcr.microsoft.com/windows/server@sha256:b0a62a6e3590a063f3211efbec59d25c248e44e0890196ef9b7b8c06d60c4785",
+        "isolamento": "hyperv",
+        "boots_distintos": 3,
+        "pausa_preservada": true,
+        "ordem_preservada": true,
+        "estado_final": "APLICADA",
+        "efeitos": 1,
+        "eventos_de_aplicacao": 1,
+        "efeitos_fora_da_ordem": 0
+      },
+      "sistema": {
+        "imagem_digest": "mcr.microsoft.com/windows/server@sha256:b0a62a6e3590a063f3211efbec59d25c248e44e0890196ef9b7b8c06d60c4785",
+        "isolamento": "hyperv",
+        "boots_distintos": 3,
+        "pausa_preservada": true,
+        "ordem_preservada": true,
+        "estado_final": "APLICADA",
+        "efeitos": 1,
+        "eventos_de_aplicacao": 1,
+        "efeitos_fora_da_ordem": 0
+      }
+    }
+  },
+  "execucao_que_reproduziu_falha": "https://github.com/renatoemydio/Estudio-Exempla-Publico/actions/runs/46146546221",
+  "resultado_anterior": {
+    "tag": "r6-publica-1",
+    "zip_sha256": "875d83278d142c9feeefc4038dd5f331c4d446b2c8e50570bd99e572a82f7da0",
+    "manifesto_sha256": "a1a82071fcbd5a6970f71c3d8245dcfb7381a4512a0733667194d2359dff432f",
+    "disco_de_sistema": {
+      "estado": "FALHA_OPERACIONAL",
+      "efeitos": 1,
+      "tentativas": 3,
+      "erro": "Após o corte em atividade, a cópia da narração divergiu do hash do roteiro aprovado."
+    }
+  },
+  "grupos_funcionais": {
+    "caixa": [
+      "CM-05",
+      "CM-07",
+      "CM-09"
+    ],
+    "decisoes": [
+      "CM-08",
+      "PS-02-nucleo",
+      "HU-03",
+      "HU-04",
+      "CM-06-local"
+    ],
+    "estado": [
+      "PS-08",
+      "PS-04",
+      "OP-07"
+    ],
+    "materiais": [
+      "CM-04-MCP"
+    ],
+    "durabilidade": [
+      "PS-03-gravacao"
+    ]
+  },
+  "configuracao_de_perfil": {
+    "nucleos": {
+      "0.30": [
+        "padrao_usuario",
+        "argumento",
+        "variavel_com_precedencia"
+      ],
+      "0.40": [
+        "padrao_usuario",
+        "argumento",
+        "variavel_com_precedencia"
+      ],
+      "0.50": [
+        "padrao_usuario",
+        "argumento",
+        "variavel_com_precedencia"
+      ]
+    },
+    "voz": {
+      "perfil_ficticio_aceito": true,
+      "alteracao_do_embedding_recusada": true,
+      "configuracao_por_ambiente": true
+    }
+  },
+  "reprodutibilidade": {
+    "compilacoes_independentes_com_mesmo_zip": 3,
+    "clone_anonimo_da_tag": "r6-publica-2",
+    "commit_conferido_no_clone": "8138eb2972cbaa55b7c4b0e94c480f32419a347d"
+  },
+  "comparacao_com_pacote_de_origem": {
+    "arquivos_identicos": 74,
+    "arquivos_com_hash_novo": 19,
+    "arquivos_adicionados": 1,
+    "arquivos_retirados": 0
+  },
+  "varredura": {
+    "gitleaks": "8.30.1",
+    "achados_historico": 0,
+    "achados_distribuicao": 0
+  },
+  "arquivos_de_evidencia_sha256": {
+    "docs/provas/r6-publica-2/prova-identidades.json": "e74b63d4c5e4f9dd2e21feb3cf4706f516c348989a0e2707ec6b4bb114631f4c",
+    "docs/provas/r6-publica-2/prova-sonda-vm.json": "2f2f38c50db49af66d9d30425e7fe9986d55e28185b654e86e6c72e3fc2028bf",
+    "docs/provas/r6-publica-2/prova-desligamento.json": "0fa1ffa82cec4ee4e1a33ff774da1d18e6ea5deeadcf3f0177d91d2bc0c651c8",
+    "docs/provas/r6-publica-2/prova-desligamento-sistema.json": "32d18024f95dd8bc5df9aab476c9c68e40f157266c55b453ec55dbf18571ddab",
+    "docs/provas/r6-publica-1/prova-desligamento-sistema.json": "8b7f0008581d39b15d509e164e8bb25b799a03e3839f25168254ec629732f904"
+  }
+}

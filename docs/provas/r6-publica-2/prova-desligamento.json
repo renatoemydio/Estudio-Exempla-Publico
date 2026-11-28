@@ -1,0 +1,144 @@
+{
+  "manifesto_sha256": "acfb1167060e0d76c3ef5511d9ae49582d22405f4a92cb1fda805cc794891896",
+  "zip_sha256": "2caea446bf716f1aedcb0c44727c007a0c9f5e452f030bfc15b45ca63603bedd",
+  "isolamento": "hyperv",
+  "imagem": "mcr.microsoft.com/windows/server:ltsc2025",
+  "resultado": "PASSOU",
+  "etapa": "Cortar a energia do convidado em atividade, religar e reconciliar",
+  "imagem_digest": "mcr.microsoft.com/windows/server@sha256:b0a62a6e3590a063f3211efbec59d25c248e44e0890196ef9b7b8c06d60c4785",
+  "volume_do_perfil": "NTFS do host descartável montado em C:\\Lab",
+  "fotografia_em_pausa": {
+    "kernel_boot_unix": 1795872268.59,
+    "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+    "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+    "estado": "RESPOSTA_AGUARDANDO_APLICACAO",
+    "ordem": "ORDEM-ENSAIO-PS03",
+    "prioridade": [
+      "EP991"
+    ],
+    "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+    "pausado": true,
+    "revisao": 1,
+    "efeitos": 0
+  },
+  "fotografia_no_corte_ativo": {
+    "kernel_boot_unix": 1795872297.42,
+    "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+    "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+    "estado": "RESPOSTA_AGUARDANDO_APLICACAO",
+    "ordem": "ORDEM-ENSAIO-PS03",
+    "prioridade": [
+      "EP991"
+    ],
+    "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+    "pausado": false,
+    "revisao": 2,
+    "efeitos": 1
+  },
+  "ciclos": {
+    "primeiro_boot": {
+      "kernel_boot_unix": 1795872268.59,
+      "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+      "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+      "estado": "RESPOSTA_AGUARDANDO_APLICACAO",
+      "ordem": "ORDEM-ENSAIO-PS03",
+      "prioridade": [
+        "EP991"
+      ],
+      "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+      "pausado": true,
+      "revisao": 1,
+      "efeitos": 0
+    },
+    "reabertura_pausada": {
+      "kernel_boot_unix": 1795872297.42,
+      "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+      "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+      "estado": "RESPOSTA_AGUARDANDO_APLICACAO",
+      "ordem": "ORDEM-ENSAIO-PS03",
+      "prioridade": [
+        "EP991"
+      ],
+      "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+      "pausado": true,
+      "revisao": 1,
+      "efeitos": 0
+    },
+    "corte_ativo": {
+      "kernel_boot_unix": 1795872297.42,
+      "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+      "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+      "estado": "RESPOSTA_AGUARDANDO_APLICACAO",
+      "ordem": "ORDEM-ENSAIO-PS03",
+      "prioridade": [
+        "EP991"
+      ],
+      "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+      "pausado": false,
+      "revisao": 2,
+      "efeitos": 1
+    },
+    "reabertura_ativa": {
+      "kernel_boot_unix": 1795872329.85,
+      "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+      "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+      "estado": "APLICADA",
+      "ordem": "ORDEM-ENSAIO-PS03",
+      "prioridade": [
+        "EP991"
+      ],
+      "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+      "pausado": false,
+      "revisao": 2,
+      "efeitos": 1,
+      "recibo_sha256": "e131bfe79e2c38c8adbf00338548e45e7353bd0d0b432de03fc9c69d712e3608",
+      "eventos_de_aplicacao": 1,
+      "efeitos_no_episodio_fora_da_ordem": 0
+    }
+  },
+  "controle-do-teste": {
+    "id": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+    "primeiro_boot": {
+      "kernel_boot_unix": 1795872268.59,
+      "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+      "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+      "estado": "RESPOSTA_AGUARDANDO_APLICACAO",
+      "ordem": "ORDEM-ENSAIO-PS03",
+      "prioridade": [
+        "EP991"
+      ],
+      "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+      "pausado": true,
+      "revisao": 1,
+      "efeitos": 0
+    }
+  },
+  "reabertura-pausada": {
+    "kernel_boot_unix": 1795872297.42,
+    "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+    "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+    "estado": "RESPOSTA_AGUARDANDO_APLICACAO",
+    "ordem": "ORDEM-ENSAIO-PS03",
+    "prioridade": [
+      "EP991"
+    ],
+    "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+    "pausado": true,
+    "revisao": 1,
+    "efeitos": 0
+  },
+  "corte-em-andamento": {
+    "kernel_boot_unix": 1795872297.42,
+    "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+    "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+    "estado": "RESPOSTA_AGUARDANDO_APLICACAO",
+    "ordem": "ORDEM-ENSAIO-PS03",
+    "prioridade": [
+      "EP991"
+    ],
+    "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+    "pausado": false,
+    "revisao": 2,
+    "efeitos": 1
+  }
+}

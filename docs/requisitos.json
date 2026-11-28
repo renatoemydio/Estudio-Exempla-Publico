@@ -241,7 +241,13 @@
   },
   "PS-03": {
     "classe": "O",
-    "requisito": "Retomar após desligamento do computador."
+    "requisito": "Retomar após desligamento do computador.",
+    "ensaio_windows": {
+      "edicao": "r6-publica-2",
+      "resultado": "PASSOU",
+      "escopo": "Recuperação depois de desligar em pausa e de cortar a energia durante a aplicação, em volume persistente e em disco de sistema.",
+      "evidencia": "docs/HOMOLOGACAO-WINDOWS-R6.json"
+    }
   },
   "PS-04": {
     "classe": "O",
@@ -277,7 +283,13 @@
   },
   "IN-04": {
     "classe": "O",
-    "requisito": "Configurar credenciais e proteger dados privados."
+    "requisito": "Configurar credenciais e proteger dados privados.",
+    "ensaio_windows": {
+      "edicao": "r6-publica-2",
+      "resultado": "PASSOU",
+      "escopo": "DPAPI vinculada à conta Windows titular e recusa de leitura pela segunda identidade.",
+      "evidencia": "docs/HOMOLOGACAO-WINDOWS-R6.json"
+    }
   },
   "IN-05": {
     "classe": "O",

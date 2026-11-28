@@ -1,0 +1,9 @@
+{
+  "windows": "Microsoft Windows Server 2025 Datacenter",
+  "convidado_criado": true,
+  "convidado_ligado": true,
+  "servico_vmms": "Running",
+  "modulo_hyperv": true,
+  "extensoes_monitor": false,
+  "bytes_livres": 236024381440
+}

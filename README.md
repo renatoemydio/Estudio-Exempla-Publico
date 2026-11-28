@@ -20,4 +20,6 @@ O workflow [Homologação Windows R6](https://github.com/renatoemydio/Estudio-Ex
 
 Para testar grupos funcionais em perfis temporários, execute `py -3.10 -B tools/fase04/homologar.py C:\Lab\Distribuicao C:\Lab\Evidencias caixa decisoes estado materiais`. Cada grupo cria materiais e decisões sintéticos em sua própria instalação.
 
+[Resultados da revisão 2 e hashes dos artefatos de prova](docs/HOMOLOGACAO-WINDOWS-R6.json). O teste do disco de sistema reproduziu uma falha na primeira edição pública. A revisão 2 passou nas duas variantes de armazenamento e na proteção de credenciais entre contas Windows.
+
 A R6 pública tem histórico e hashes de compilação próprios. O aceite da versão 1.0 exige homologação integral.

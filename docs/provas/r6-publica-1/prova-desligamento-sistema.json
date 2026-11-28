@@ -1,0 +1,105 @@
+{
+  "manifesto_sha256": "a1a82071fcbd5a6970f71c3d8245dcfb7381a4512a0733667194d2359dff432f",
+  "zip_sha256": "875d83278d142c9feeefc4038dd5f331c4d446b2c8e50570bd99e572a82f7da0",
+  "isolamento": "hyperv",
+  "imagem": "mcr.microsoft.com/windows/server:ltsc2025",
+  "resultado": "INCOMPLETO",
+  "etapa": "Cortar a energia do convidado em atividade, religar e reconciliar",
+  "imagem_digest": "mcr.microsoft.com/windows/server@sha256:b0a62a6e3590a063f3211efbec59d25c248e44e0890196ef9b7b8c06d60c4785",
+  "volume_do_perfil": "Camada gravável do Windows convidado",
+  "fotografia_em_pausa": {
+    "kernel_boot_unix": 1795871113.18,
+    "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+    "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+    "estado": "RESPOSTA_AGUARDANDO_APLICACAO",
+    "ordem": "ORDEM-ENSAIO-PS03",
+    "prioridade": [
+      "EP991"
+    ],
+    "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+    "pausado": true,
+    "revisao": 1,
+    "efeitos": 0
+  },
+  "fotografia_no_corte_ativo": {
+    "kernel_boot_unix": 1795871144.92,
+    "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+    "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+    "estado": "RESPOSTA_AGUARDANDO_APLICACAO",
+    "ordem": "ORDEM-ENSAIO-PS03",
+    "prioridade": [
+      "EP991"
+    ],
+    "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+    "pausado": false,
+    "revisao": 2,
+    "efeitos": 1
+  },
+  "erro": "Docker falhou em exec com código 1",
+  "controle-do-teste": {
+    "id": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+    "primeiro_boot": {
+      "kernel_boot_unix": 1795871113.18,
+      "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+      "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+      "estado": "RESPOSTA_AGUARDANDO_APLICACAO",
+      "ordem": "ORDEM-ENSAIO-PS03",
+      "prioridade": [
+        "EP991"
+      ],
+      "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+      "pausado": true,
+      "revisao": 1,
+      "efeitos": 0
+    }
+  },
+  "reabertura-pausada": {
+    "kernel_boot_unix": 1795871144.91,
+    "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+    "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+    "estado": "RESPOSTA_AGUARDANDO_APLICACAO",
+    "ordem": "ORDEM-ENSAIO-PS03",
+    "prioridade": [
+      "EP991"
+    ],
+    "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+    "pausado": true,
+    "revisao": 1,
+    "efeitos": 0
+  },
+  "diagnostico": {
+    "estado_atual": {
+      "kernel_boot_unix": 1795871182.15,
+      "demanda": "6cb53f59-5e56-5e42-bf2a-9c211ff270d4",
+      "versao": "aecaca66eff6a72fd0ce25ab80cadd5c773ae48741c7516384ead0e613dce05f",
+      "estado": "FALHA_OPERACIONAL",
+      "ordem": "ORDEM-ENSAIO-PS03",
+      "prioridade": [
+        "EP991"
+      ],
+      "ordem_sha256": "cb02a8b5db683b0cfce35b55a5100e2c6bf7de37a022bbd0389b65bca1932603",
+      "pausado": false,
+      "revisao": 2,
+      "efeitos": 1
+    },
+    "tentativas": 3,
+    "erro": "Conflito de conteúdo em C:\\Lab\\Perfil\\01_Episódios em Produção\\EP991_FIXTURE_HOMOLOGACAO\\03_Audio\\EP991_Texto-da-Narracao.txt",
+    "eventos": [
+      "PREPARADO",
+      "ENVIADO",
+      "RECEBIDO",
+      "APRESENTADO",
+      "RESPONDIDO",
+      "INTENCAO_DE_DECISAO",
+      "RESPOSTA_AGUARDANDO_APLICACAO",
+      "RESPOSTA_AGUARDANDO_APLICACAO",
+      "FALHA_OPERACIONAL"
+    ],
+    "executor": {
+      "pid": 2172,
+      "epoch": 1795871298.9360552,
+      "quando": "2026-11-28T13:08:18.936+00:00"
+    },
+    "log": ""
+  }
+}

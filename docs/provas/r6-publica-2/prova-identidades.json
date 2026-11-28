@@ -1,0 +1,16 @@
+{
+  "identidades_distintas": true,
+  "manifesto_sha256": "acfb1167060e0d76c3ef5511d9ae49582d22405f4a92cb1fda805cc794891896",
+  "segundo_recusou_credencial_do_primeiro": true,
+  "segundo_leu_arquivo_cifrado": true,
+  "windows": "Microsoft Windows Server 2025 Datacenter",
+  "virtualizacao": {
+    "hyper_v_host": true,
+    "hipervisor_presente": true,
+    "extensoes_monitor": false
+  },
+  "zip_sha256": "2caea446bf716f1aedcb0c44727c007a0c9f5e452f030bfc15b45ca63603bedd",
+  "segundo_reabriu_credencial_propria": true,
+  "credencial_do_primeiro_lida": true,
+  "segredos_no_arquivo": false
+}
