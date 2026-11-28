@@ -1,0 +1,40 @@
+name: Ensaio Windows da distribuição reservada
+on:
+  push:
+    branches: [homologacao/windows-r7]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    if: github.repository == 'renatoemydio/Estudio-Exempla-Publico' && github.ref == 'refs/heads/homologacao/windows-r7' && github.actor == 'renatoemydio'
+    runs-on: windows-2025
+    environment: homologacao-windows-r7
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.10.11'
+          cache: ''
+      - name: Conferir o ZIP e cada arquivo do manifesto
+        id: distribuicao
+        env:
+          DISTRIBUICAO_TEMPORARIA: ${{ secrets.DISTRIBUICAO_TEMPORARIA }}
+          CONFERENCIA_DISTRIBUICAO: ${{ secrets.CONFERENCIA_DISTRIBUICAO }}
+        run: python -I -B tools/fase04/ensaio_reservado.py distribuir
+      - name: Isolamento de credenciais entre duas contas Windows
+        if: ${{ !cancelled() && steps.distribuicao.outcome == 'success' }}
+        run: python -I -B tools/fase04/ensaio_reservado.py identidades
+      - name: Ligar um convidado de homologação
+        if: ${{ !cancelled() && steps.distribuicao.outcome == 'success' }}
+        run: python -I -B tools/fase04/ensaio_reservado.py hipervisor
+      - name: Reabrir após desligamento em pausa e corte ativo no volume NTFS
+        if: ${{ !cancelled() && steps.distribuicao.outcome == 'success' }}
+        run: python -I -B tools/fase04/ensaio_reservado.py volume
+      - name: Repetir no disco de sistema do convidado
+        if: ${{ !cancelled() && steps.distribuicao.outcome == 'success' }}
+        run: python -I -B tools/fase04/ensaio_reservado.py sistema
