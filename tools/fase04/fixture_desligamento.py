@@ -125,11 +125,21 @@ def evidencia_agente(raiz, boot, pausado):
             raise
     else:
         raise AssertionError("Receptor aceitou consulta sem credencial.")
+    observacoes = {"estado_anterior_ao_boot": 0, "leituras_incompletas": 0}
     def sinal_novo():
         p = raiz / DADOS / "ponte_operacao_local.json"
-        if not p.is_file():
+        try:
+            if p.stat().st_mtime <= boot:
+                observacoes["estado_anterior_ao_boot"] += 1
+                return False
+            local = ler(p)
+        except FileNotFoundError:
             return False
-        local = ler(p)
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            # O snapshot de conexão é reemitido pelo agente. Exigir a primeira escrita válida
+            # do novo boot, conservando o número de leituras inválidas antes do heartbeat.
+            observacoes["leituras_incompletas"] += 1
+            return False
         if not local.get("ultimo_ok") or local.get("erro") or not local.get("instancia"):
             return False
         hora = datetime.fromisoformat(local["ultimo_ok"].replace("Z", "+00:00")).timestamp()
@@ -138,9 +148,12 @@ def evidencia_agente(raiz, boot, pausado):
         remoto = consultar({"X-Exempla-Agent": cred["agent"], "OAI-Sites-Authorization": "Bearer " + cred["dispatch"]})
         if remoto.get("recebido", 0) <= boot or remoto.get("pausado") is not pausado:
             return False
-        return {"instancia": local["instancia"], "pid": local["pid"], "ultimo_ok": local["ultimo_ok"],
+        return {"instancia": local["instancia"], "pid": local["pid"], "ultimo_ok": local["ultimo_ok"], "afericao": observacoes.copy(),
                 "recusa_sem_credencial": 401, "receptor_tls": remoto, "tipo_receptor": "CONTROLE_SINTETICO_EM_OUTRO_WINDOWS"}
-    return esperar(sinal_novo, 100)
+    try:
+        return esperar(sinal_novo, 100)
+    except TimeoutError as exc:
+        raise TimeoutError("Agente sem confirmação nova depois do boot. " + json.dumps(observacoes)) from exc
 
 
 def conferir_destino():
