@@ -7,9 +7,13 @@ import json
 import os
 from pathlib import Path
 import secrets
+import socket
+import socketserver
 import ssl
+import struct
 import subprocess
 import sys
+import threading
 import time
 from unittest.mock import patch
 
@@ -25,6 +29,30 @@ def servir_sinal():
         raise ValueError("O receptor exige o segundo convidado de homologação.")
     credencial = ler(INSUMOS / "credencial-temporaria.json")
     ultimo = {"total": 0}
+
+    class NomeDoLaboratorio(socketserver.BaseRequestHandler):
+        def handle(self):
+            pacote, canal = self.request
+            if len(pacote) < 18 or pacote[4:6] != b"\x00\x01":
+                return
+            pos = 12
+            nomes = []
+            while pos < len(pacote) and 0 < pacote[pos] <= 63:
+                tamanho = pacote[pos]
+                nomes.append(pacote[pos + 1:pos + 1 + tamanho].lower())
+                pos += tamanho + 1
+            if pos + 5 > len(pacote) or pacote[pos] != 0:
+                return
+            fim = pos + 5
+            conhecido = b".".join(nomes) == RECEPTOR.encode("ascii")
+            ipv4 = conhecido and pacote[pos + 1:fim] == b"\x00\x01\x00\x01"
+            cab = pacote[:2] + struct.pack("!5H", 0x8400 if conhecido else 0x8403, 1, int(ipv4), 0, 0)
+            endereco = (INSUMOS / "receptor-ip.txt").read_text("ascii").strip()
+            resposta = b"\xc0\x0c" + struct.pack("!HHIH", 1, 1, 20, 4) + socket.inet_aton(endereco) if ipv4 else b""
+            canal.sendto(cab + pacote[12:fim] + resposta, self.client_address)
+
+    dns = socketserver.ThreadingUDPServer(("0.0.0.0", 53), NomeDoLaboratorio)
+    threading.Thread(target=dns.serve_forever, daemon=True).start()
 
     class Receptor(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -114,6 +142,31 @@ def evidencia_agente(raiz, boot, pausado):
                 "recusa_sem_credencial": 401, "receptor_tls": remoto, "tipo_receptor": "CONTROLE_SINTETICO_EM_OUTRO_WINDOWS"}
     return esperar(sinal_novo, 100)
 
+
+def conferir_destino():
+    from ipaddress import ip_address
+    from urllib.error import HTTPError
+    from urllib.request import build_opener, HTTPSHandler, ProxyHandler, Request
+    esperado = os.environ["EXEMPLA_IP_RECEPTOR_PS03"]
+    if not ip_address(esperado).is_private:
+        raise ValueError("O receptor deve estar na rede privada dos convidados.")
+    def destino():
+        try:
+            return {s[4][0] for s in socket.getaddrinfo(RECEPTOR, 443, socket.AF_INET)} == {esperado}
+        except socket.gaierror:
+            return False
+    esperar(destino, 35)
+    contexto = ssl.create_default_context(cafile=str(INSUMOS / "ensaio.crt"))
+    cliente = build_opener(ProxyHandler({}), HTTPSHandler(context=contexto))
+    try:
+        cliente.open(Request("https://" + RECEPTOR + "/prova-ps03", data=b"{}"), timeout=6)
+    except HTTPError as erro:
+        if erro.code == 401:
+            print("DNS interno, certificado e recusa de requisição sem credencial confirmados.", flush=True)
+            return
+        raise
+    raise ValueError("Receptor não bloqueou a requisição anônima.")
+
 def esperar(consulta, limite=90):
     fim = time.monotonic() + limite
     while time.monotonic() < fim:
@@ -142,6 +195,8 @@ def executar(etapa):
     if os.environ.get("EXEMPLA_CONVIDADO_PS03") != "HYPERV":
         raise ValueError("Este ensaio exige o convidado Hyper-V de homologação.")
     raiz = Path(r"C:\Lab\Perfil")
+    if etapa == "conferir-destino":
+        return conferir_destino()
     if etapa == "configurar-agente":
         assert ler(raiz / "ISOLATED_VALIDATION.json")["perfil"] == "HOMOLOGACAO"
         return provisionar_agente(raiz)

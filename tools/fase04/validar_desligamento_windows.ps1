@@ -63,8 +63,11 @@ try {
     Motor run -d --isolation=hyperv --memory 1g --name $receptor --mount ("type=bind,source="+$fonte+",target=C:\Ensaio,readonly") --mount ("type=bind,source="+$chaves+",target=C:\ChaveReceptor,readonly") --env EXEMPLA_RECEPTOR_PS03=HYPERV --env PYTHONDONTWRITEBYTECODE=1 $imagem $pythonConvidado -B $fixture servir-sinal
     $ipReceptor = (Motor inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $receptor).Trim()
     if (-not [ipaddress]::TryParse($ipReceptor, [ref]([ipaddress]$null))) { throw 'O segundo convidado não recebeu IP de ensaio.' }
-    Motor run -d --isolation=hyperv --memory 3g --name $nome @montagens --add-host ("${hostDeEnsaio}:" + $ipReceptor) --env NODE_EXTRA_CA_CERTS=C:\Ensaio\ensaio.crt --env EXEMPLA_PS03_COM_AGENTE=1 --env EXEMPLA_CONVIDADO_PS03=HYPERV --env EXEMPLA_VALIDACAO_MCP_NATIVO=1 --env PYTHONUTF8=1 --env PYTHONDONTWRITEBYTECODE=1 $imagem ping.exe -t 127.0.0.1
+    [IO.File]::WriteAllText((Join-Path $fonte 'receptor-ip.txt'), $ipReceptor, [Text.Encoding]::ASCII)
+    Motor run -d --isolation=hyperv --memory 3g --name $nome @montagens --dns $ipReceptor --add-host ("${hostDeEnsaio}:" + $ipReceptor) --env ("EXEMPLA_IP_RECEPTOR_PS03=" + $ipReceptor) --env NODE_EXTRA_CA_CERTS=C:\Ensaio\ensaio.crt --env EXEMPLA_PS03_COM_AGENTE=1 --env EXEMPLA_CONVIDADO_PS03=HYPERV --env EXEMPLA_VALIDACAO_MCP_NATIVO=1 --env PYTHONUTF8=1 --env PYTHONDONTWRITEBYTECODE=1 $imagem ping.exe -t 127.0.0.1
     if ((Motor inspect --format '{{.HostConfig.Isolation}}' $nome).Trim() -ne 'hyperv') {throw 'O convidado precisa de kernel próprio.'}
+    $prova.etapa = 'Conferir destino de rede e certificado antes do primeiro envio'
+    Motor exec $nome $pythonConvidado -X utf8 -B $fixture conferir-destino
     Motor exec $nome $pythonConvidado -X utf8 -B C:\Ensaio\distribuicao\instalacao.py instalar --raiz C:\Lab\Perfil --python $pythonConvidado
     $prova.etapa = 'Configurar a credencial descartável do agente pela entrada do instalador'
     Motor exec $nome $pythonConvidado -X utf8 -B $fixture configurar-agente
@@ -100,6 +103,7 @@ try {
     $prova.ciclos = (Motor exec $nome cmd.exe /d /c type C:\Lab\Validacao\resultado-desligamento.json | Out-String | ConvertFrom-Json)
     $prova.resultado = 'PASSOU'
 } catch {
+    & docker.exe logs --tail 12 $receptor
     $prova.erro = $_.Exception.Message
     Write-Output ('Falha observada em '+$prova.etapa+' — '+$prova.erro)
     throw
