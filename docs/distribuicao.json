@@ -1,10 +1,10 @@
 {
-  "tag": "r6-publica-1",
-  "edicao": "R6 pública",
-  "fonte_commit": "119c4335480016120e9452ce576335cbdf1cd540",
-  "zip_sha256": "875d83278d142c9feeefc4038dd5f331c4d446b2c8e50570bd99e572a82f7da0",
-  "manifesto_sha256": "a1a82071fcbd5a6970f71c3d8245dcfb7381a4512a0733667194d2359dff432f",
-  "kit_sha256": "ff38e5b55455d4360edfae662886e17d6f8f4a53e6b22510d4b88c538adb4e8f",
-  "arquivos_no_zip": 93,
+  "tag": "r6-publica-2",
+  "edicao": "R6 pública, revisão 2",
+  "fonte_commit": "764699d84d720efd6b08b746c1a95662887a4b17",
+  "zip_sha256": "2caea446bf716f1aedcb0c44727c007a0c9f5e452f030bfc15b45ca63603bedd",
+  "manifesto_sha256": "acfb1167060e0d76c3ef5511d9ae49582d22405f4a92cb1fda805cc794891896",
+  "kit_sha256": "343f9e80c7b8a0bf09465ec17419ae4201da68b68e4e6a0d375993388cfb4686",
+  "arquivos_no_zip": 94,
   "compilacoes_independentes": 2
 }
