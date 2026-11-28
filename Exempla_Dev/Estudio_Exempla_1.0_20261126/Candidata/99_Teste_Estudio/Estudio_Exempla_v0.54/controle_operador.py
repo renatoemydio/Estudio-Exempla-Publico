@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
 from uuid import UUID, uuid4
 from ambiente_execucao import validar_area, VERSION, ISOLADO, PERFIL
+from persistencia_arquivos import publicar_temporario
 
 from gpu_global_lock import GpuGlobalLock, K, MutexBusy, WAIT_ABANDONED, WAIT_OBJECT_0
 import projetos_exempla
@@ -54,7 +55,7 @@ def write(path, value):
             os.fsync(target.fileno())
         for attempt in range(5):
             try:
-                os.replace(tmp, path)
+                publicar_temporario(tmp, path, substituir=True)
                 break
             except PermissionError:
                 if attempt == 4:

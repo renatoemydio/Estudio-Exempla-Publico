@@ -11,6 +11,7 @@ import shutil
 import struct
 import tempfile
 from ambiente_execucao import PERFIL, validar_area
+from persistencia_arquivos import publicar_temporario
 
 ROOT = Path(__file__).resolve().parents[2]
 validar_area(ROOT)
@@ -111,10 +112,12 @@ def nova_copia(source, target, expected):
     try:
         with os.fdopen(fd, "wb") as out, source.open("rb") as src:
             shutil.copyfileobj(src, out)
+            out.flush()
+            os.fsync(out.fileno())
         if sha(Path(tmp)) != expected:
             raise ValueError("Hash divergente na cópia.")
         try:
-            os.rename(tmp, target)  # No Windows falha se o nome já existir.
+            publicar_temporario(tmp, target, substituir=False)
         except FileExistsError:
             if sha(target) != expected:
                 raise
