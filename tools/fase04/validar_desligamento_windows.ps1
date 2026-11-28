@@ -16,6 +16,20 @@ Copy-Item -LiteralPath (Join-Path $pyOrigem 'DLLs') -Destination $pyCopia -Recur
 robocopy.exe (Join-Path $pyOrigem 'Lib') (Join-Path $pyCopia 'Lib') /E /XD site-packages test __pycache__ /NFL /NDL /NJH /NJS | Out-Null
 if ($LASTEXITCODE -ge 8) {throw 'Falha na cópia da biblioteca padrão do Python.'}
 $nome = 'exempla-ps03-'+[guid]::NewGuid().ToString('N')
+$receptor = $nome + '-sinal'
+$hostDeEnsaio = 'ps03.invalid.chatgpt.site'
+$chaves = Join-Path $env:RUNNER_TEMP ($receptor + '-tls')
+New-Item -ItemType Directory -Path $chaves | Out-Null
+$nodeDoRunner = (Get-Command node.exe -CommandType Application).Source
+& $nodeDoRunner -e "require('node:sqlite')"
+if ($LASTEXITCODE) { throw 'O Node do ensaio precisa de node:sqlite.' }
+Copy-Item -LiteralPath $nodeDoRunner -Destination (Join-Path $fonte 'node.exe')
+$openssl = Join-Path $env:ProgramFiles 'Git\usr\bin\openssl.exe'
+if (-not (Test-Path -LiteralPath $openssl -PathType Leaf)) { $openssl = (Get-Command openssl.exe -CommandType Application).Source }
+& $openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj ("/CN="+$hostDeEnsaio) -addext ("subjectAltName=DNS:"+$hostDeEnsaio) -keyout (Join-Path $chaves 'ensaio.key') -out (Join-Path $fonte 'ensaio.crt')
+if ($LASTEXITCODE) { throw 'Falha ao gerar o par TLS efêmero do receptor.' }
+& python.exe -B (Join-Path $PSScriptRoot 'fixture_desligamento.py') credencial-efemera (Join-Path $fonte 'credencial-temporaria.json')
+if ($LASTEXITCODE) { throw 'Falha ao gerar a credencial efêmera.' }
 $disco = Join-Path $env:RUNNER_TEMP ('dados-'+$nome)
 New-Item -ItemType Directory -Path $disco | Out-Null
 $imagem = 'mcr.microsoft.com/windows/server:ltsc2025'
@@ -46,13 +60,16 @@ try {
         $prova.volume_do_perfil = 'NTFS do host descartável montado em C:\Lab'
         $montagens += @('--mount',("type=bind,source="+$disco+",target=C:\Lab"))
     }
-    Motor run -d --isolation=hyperv --memory 3g --name $nome @montagens --env EXEMPLA_CONVIDADO_PS03=HYPERV --env EXEMPLA_VALIDACAO_MCP_NATIVO=1 --env PYTHONUTF8=1 --env PYTHONDONTWRITEBYTECODE=1 $imagem ping.exe -t 127.0.0.1
+    Motor run -d --isolation=hyperv --memory 1g --name $receptor --mount ("type=bind,source="+$fonte+",target=C:\Ensaio,readonly") --mount ("type=bind,source="+$chaves+",target=C:\ChaveReceptor,readonly") --env EXEMPLA_RECEPTOR_PS03=HYPERV --env PYTHONDONTWRITEBYTECODE=1 $imagem $pythonConvidado -B $fixture servir-sinal
+    $ipReceptor = (Motor inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $receptor).Trim()
+    if (-not [ipaddress]::TryParse($ipReceptor, [ref]([ipaddress]$null))) { throw 'O segundo convidado não recebeu IP de ensaio.' }
+    Motor run -d --isolation=hyperv --memory 3g --name $nome @montagens --add-host ("${hostDeEnsaio}:" + $ipReceptor) --env NODE_EXTRA_CA_CERTS=C:\Ensaio\ensaio.crt --env EXEMPLA_PS03_COM_AGENTE=1 --env EXEMPLA_CONVIDADO_PS03=HYPERV --env EXEMPLA_VALIDACAO_MCP_NATIVO=1 --env PYTHONUTF8=1 --env PYTHONDONTWRITEBYTECODE=1 $imagem ping.exe -t 127.0.0.1
     if ((Motor inspect --format '{{.HostConfig.Isolation}}' $nome).Trim() -ne 'hyperv') {throw 'O convidado precisa de kernel próprio.'}
     Motor exec $nome $pythonConvidado -X utf8 -B C:\Ensaio\distribuicao\instalacao.py instalar --raiz C:\Lab\Perfil --python $pythonConvidado
     $prova.etapa = 'Preparar a demanda elegível apenas depois da retomada'
     Motor exec $nome $pythonConvidado -X utf8 -B $fixture preparar
     Abrir-Painel
-    Start-Sleep -Seconds 9
+    Motor exec $nome $pythonConvidado -X utf8 -B $fixture sinal-inicial
     $prova.etapa = 'Desligar em pausa, religar e reabrir pelo atalho'
     $prova.fotografia_em_pausa = (Motor exec $nome cmd.exe /d /c type C:\Lab\Validacao\controle-do-teste.json | Out-String | ConvertFrom-Json).primeiro_boot
     Motor stop --time 5 $nome

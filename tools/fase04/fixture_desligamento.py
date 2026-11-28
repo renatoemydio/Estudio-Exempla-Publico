@@ -1,13 +1,118 @@
 """Executa as verificações de PS-03 dentro do Windows convidado de homologação."""
 import ctypes
+from datetime import datetime
+import hmac
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import secrets
+import ssl
+import subprocess
 import sys
 import time
 from unittest.mock import patch
 
 from homologar import DADOS, LINHA, episodio, ler, sha
+
+RECEPTOR = "ps03.invalid.chatgpt.site"
+INSUMOS = Path(r"C:\Ensaio")
+
+
+def servir_sinal():
+    """Receptor TLS reservado à segunda máquina descartável. Só persiste contadores de teste."""
+    if os.environ.get("EXEMPLA_RECEPTOR_PS03") != "HYPERV":
+        raise ValueError("O receptor exige o segundo convidado de homologação.")
+    credencial = ler(INSUMOS / "credencial-temporaria.json")
+    ultimo = {"total": 0}
+
+    class Receptor(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def responder(self, codigo, obj):
+            dados = json.dumps(obj).encode()
+            self.send_response(codigo)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(dados)))
+            self.end_headers()
+            self.wfile.write(dados)
+
+        def do_POST(self):
+            autenticado = hmac.compare_digest(self.headers.get("X-Exempla-Agent", ""), credencial["agent"])
+            autenticado &= hmac.compare_digest(self.headers.get("OAI-Sites-Authorization", ""), "Bearer " + credencial["dispatch"])
+            if not autenticado:
+                return self.responder(401, {"ok": False})
+            n = int(self.headers.get("Content-Length", "0"))
+            if n > 512 * 1024:
+                return self.responder(413, {"ok": False})
+            if self.path == "/agent/heartbeat":
+                carga = json.loads(self.rfile.read(n))
+                controle = carga.get("producao", {}).get("controle", {})
+                if carga.get("schema") != "EXEMPLA_PONTE_STATUS_V1" or type(controle.get("pausado")) is not bool:
+                    return self.responder(422, {"ok": False})
+                ultimo.update(total=ultimo["total"] + 1, recebido=time.time(), pausado=controle["pausado"],
+                              revisao=controle["revisao"])
+                return self.responder(200, {"ok": True, "operacao_protocolo": 1, "editorial_protocolo": 1})
+            if self.path == "/prova-ps03":
+                return self.responder(200, ultimo.copy())
+            if self.path == "/agent/next":
+                return self.responder(200, {"comando": None})
+            self.responder(404, {"ok": False})
+
+    contexto = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    contexto.load_cert_chain(str(INSUMOS / "ensaio.crt"), str(Path(r"C:\ChaveReceptor") / "ensaio.key"))
+    servidor = ThreadingHTTPServer(("0.0.0.0", 443), Receptor)
+    servidor.socket = contexto.wrap_socket(servidor.socket, server_side=True)
+    servidor.serve_forever()
+
+
+def provisionar_agente(raiz):
+    if os.environ.get("EXEMPLA_CONVIDADO_PS03") != "HYPERV":
+        raise ValueError("Somente na máquina descartável.")
+    perfil = raiz / "perfil_estudio.json"
+    valor = ler(perfil)
+    valor["node"] = str(INSUMOS / "node.exe")
+    perfil.write_text(json.dumps(valor, ensure_ascii=False), encoding="utf8")
+    with (INSUMOS / "credencial-temporaria.json").open("rb") as dados:
+        subprocess.run([valor["node"], raiz / "Ponte/Fonte/agente/configurar-credencial.mjs"],
+                       stdin=dados, check=True, timeout=45)
+
+
+def evidencia_agente(raiz, boot, pausado):
+    from urllib.error import HTTPError
+    from urllib.request import build_opener, HTTPSHandler, ProxyHandler, Request
+
+    cred = ler(INSUMOS / "credencial-temporaria.json")
+    contexto = ssl.create_default_context(cafile=str(INSUMOS / "ensaio.crt"))
+    cliente = build_opener(ProxyHandler({}), HTTPSHandler(context=contexto))
+    def consultar(headers):
+        req = Request("https://" + RECEPTOR + "/prova-ps03", data=b"{}", headers=headers)
+        with cliente.open(req, timeout=5) as resposta:
+            return json.load(resposta)
+    try:
+        consultar({})
+    except HTTPError as erro:
+        if erro.code != 401:
+            raise
+    else:
+        raise AssertionError("Receptor aceitou consulta sem credencial.")
+    def sinal_novo():
+        p = raiz / DADOS / "ponte_operacao_local.json"
+        if not p.is_file():
+            return False
+        local = ler(p)
+        if not local.get("ultimo_ok") or local.get("erro") or not local.get("instancia"):
+            return False
+        hora = datetime.fromisoformat(local["ultimo_ok"].replace("Z", "+00:00")).timestamp()
+        if hora <= boot or local.get("contrato") != 2:
+            return False
+        remoto = consultar({"X-Exempla-Agent": cred["agent"], "OAI-Sites-Authorization": "Bearer " + cred["dispatch"]})
+        if remoto.get("recebido", 0) <= boot or remoto.get("pausado") is not pausado:
+            return False
+        return {"instancia": local["instancia"], "pid": local["pid"], "ultimo_ok": local["ultimo_ok"],
+                "recusa_sem_credencial": 401, "receptor_tls": remoto, "tipo_receptor": "CONTROLE_SINTETICO_EM_OUTRO_WINDOWS"}
+    return esperar(sinal_novo, 100)
 
 def esperar(consulta, limite=90):
     fim = time.monotonic() + limite
@@ -19,6 +124,16 @@ def esperar(consulta, limite=90):
     raise TimeoutError(consulta.__name__)
 
 def executar(etapa):
+    if etapa == "credencial-efemera":
+        if os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
+            raise ValueError("O material de teste só pode ser provisionado no executor descartável.")
+        destino = Path(sys.argv[2])
+        with destino.open("x", encoding="utf8") as arquivo:
+            json.dump({"site": "https://" + RECEPTOR, "agent": secrets.token_urlsafe(32),
+                       "dispatch": secrets.token_urlsafe(32)}, arquivo)
+        return
+    if etapa == "servir-sinal":
+        return servir_sinal()
     if os.environ.get("EXEMPLA_CONVIDADO_PS03") != "HYPERV":
         raise ValueError("Este ensaio exige o convidado Hyper-V de homologação.")
     executar_no_perfil(Path(r"C:\Lab\Perfil"), etapa)
@@ -28,6 +143,7 @@ def executar_no_perfil(raiz, etapa, interromper=None):
     provas.mkdir(exist_ok=True)
     assert ler(raiz / "ISOLATED_VALIDATION.json")["perfil"] == "HOMOLOGACAO"
     dados = raiz / DADOS
+    testa_agente = os.environ.get("EXEMPLA_PS03_COM_AGENTE") == "1"
     os.environ["ESTUDIO_EXEMPLA_DATA_DIR"] = str(dados)
     sys.path.insert(0, str(raiz / LINHA))
     import aplicacao_respostas as app
@@ -50,6 +166,8 @@ def executar_no_perfil(raiz, etapa, interromper=None):
                 "estado": row["estado"], "ordem": ler(ordem)["id"], "prioridade": ler(ordem)["prioridade_preservada"],
                 "ordem_sha256": sha(ordem), "pausado": ctl["pausado"], "revisao": ctl["revisao"], "efeitos": efeitos()}
     if etapa == "preparar":
+        if testa_agente:
+            provisionar_agente(raiz)
         ep = episodio(raiz)
         episodio(raiz, "EP992")
         # O segundo episódio existe no banco e permanece fora do alcance desta ordem.
@@ -74,6 +192,10 @@ def executar_no_perfil(raiz, etapa, interromper=None):
         return
     anterior = ler(registro)
     ident = anterior["id"]
+    if etapa == "sinal-inicial":
+        anterior["agente"] = evidencia_agente(raiz, instante_boot(), True)
+        api.write(registro, anterior)
+        return
     if etapa == "cortar-ativo":
         chamar = app.chamar_nucleo
         def apos_efeito(data, nome, args):
@@ -106,6 +228,10 @@ def executar_no_perfil(raiz, etapa, interromper=None):
         base = anterior["primeiro_boot"]
         assert atual["kernel_boot_unix"] > base["kernel_boot_unix"] + 1
         assert {k:v for k,v in atual.items() if k!="kernel_boot_unix"} == {k:v for k,v in base.items() if k!="kernel_boot_unix"}
+        if testa_agente:
+            atual["agente"] = evidencia_agente(raiz, atual["kernel_boot_unix"], True)
+            assert atual["agente"]["instancia"] != anterior["agente"]["instancia"]
+            assert atual["agente"]["receptor_tls"]["total"] > anterior["agente"]["receptor_tls"]["total"]
         api.write(provas / "reabertura-pausada.json", atual)
     elif etapa == "reabertura-ativa":
         try:
@@ -129,6 +255,11 @@ def executar_no_perfil(raiz, etapa, interromper=None):
         assert resultado["recibo"]["sha256"] and sum(e["tipo"]=="APLICADA" for e in caixa.eventos(ident))==1
         assert not api.canonical(dados)["episodios"]["EP992"]["aprovacoes"]
         atual.update(recibo_sha256=resultado["recibo"]["sha256"],eventos_de_aplicacao=1,efeitos_no_episodio_fora_da_ordem=0)
+        if testa_agente:
+            anterior_agente = ler(provas / "reabertura-pausada.json")["agente"]
+            atual["agente"] = evidencia_agente(raiz, atual["kernel_boot_unix"], False)
+            assert atual["agente"]["instancia"] not in (anterior["agente"]["instancia"], anterior_agente["instancia"])
+            assert atual["agente"]["receptor_tls"]["total"] > anterior_agente["receptor_tls"]["total"]
         api.write(provas / "resultado-desligamento.json", {"primeiro_boot":anterior["primeiro_boot"],
                      "reabertura_pausada":ler(provas / "reabertura-pausada.json"),"corte_ativo":corte,"reabertura_ativa":atual})
     else:
