@@ -123,6 +123,11 @@ def esperar(consulta, limite=90):
         time.sleep(.5)
     raise TimeoutError(consulta.__name__)
 
+def instante_boot():
+    kernel = ctypes.windll.kernel32
+    kernel.GetTickCount64.restype = ctypes.c_uint64
+    return round(time.time() - kernel.GetTickCount64() / 1000, 2)
+
 def executar(etapa):
     if etapa == "credencial-efemera":
         if os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
@@ -136,7 +141,18 @@ def executar(etapa):
         return servir_sinal()
     if os.environ.get("EXEMPLA_CONVIDADO_PS03") != "HYPERV":
         raise ValueError("Este ensaio exige o convidado Hyper-V de homologação.")
-    executar_no_perfil(Path(r"C:\Lab\Perfil"), etapa)
+    raiz = Path(r"C:\Lab\Perfil")
+    if etapa == "configurar-agente":
+        assert ler(raiz / "ISOLATED_VALIDATION.json")["perfil"] == "HOMOLOGACAO"
+        return provisionar_agente(raiz)
+    observacoes = {"medir-inicial": True, "medir-pausa": True, "medir-ativo": False}
+    if etapa in observacoes:
+        # A aferição independente é um cliente TLS do segundo convidado. O produto conserva seu isolamento.
+        afericao = evidencia_agente(raiz, instante_boot(), observacoes[etapa])
+        with (raiz.parent / "Validacao" / (etapa + ".json")).open("x", encoding="utf8") as f:
+            json.dump(afericao, f)
+        return
+    executar_no_perfil(raiz, etapa)
 
 def executar_no_perfil(raiz, etapa, interromper=None):
     provas = raiz.parent / "Validacao"
@@ -155,10 +171,6 @@ def executar_no_perfil(raiz, etapa, interromper=None):
     registro = provas / "controle-do-teste.json"
     def efeitos():
         return len(api.canonical(dados)["episodios"]["EP991"]["aprovacoes"])
-    def instante_boot():
-        kernel = ctypes.windll.kernel32
-        kernel.GetTickCount64.restype = ctypes.c_uint64
-        return round(time.time() - kernel.GetTickCount64() / 1000, 2)
     def estado(ident):
         row = caixa.obter(ident)
         ctl = api.control(dados)
@@ -166,8 +178,6 @@ def executar_no_perfil(raiz, etapa, interromper=None):
                 "estado": row["estado"], "ordem": ler(ordem)["id"], "prioridade": ler(ordem)["prioridade_preservada"],
                 "ordem_sha256": sha(ordem), "pausado": ctl["pausado"], "revisao": ctl["revisao"], "efeitos": efeitos()}
     if etapa == "preparar":
-        if testa_agente:
-            provisionar_agente(raiz)
         ep = episodio(raiz)
         episodio(raiz, "EP992")
         # O segundo episódio existe no banco e permanece fora do alcance desta ordem.
@@ -193,7 +203,7 @@ def executar_no_perfil(raiz, etapa, interromper=None):
     anterior = ler(registro)
     ident = anterior["id"]
     if etapa == "sinal-inicial":
-        anterior["agente"] = evidencia_agente(raiz, instante_boot(), True)
+        anterior["agente"] = ler(provas / "medir-inicial.json")
         api.write(registro, anterior)
         return
     if etapa == "cortar-ativo":
@@ -229,7 +239,7 @@ def executar_no_perfil(raiz, etapa, interromper=None):
         assert atual["kernel_boot_unix"] > base["kernel_boot_unix"] + 1
         assert {k:v for k,v in atual.items() if k!="kernel_boot_unix"} == {k:v for k,v in base.items() if k!="kernel_boot_unix"}
         if testa_agente:
-            atual["agente"] = evidencia_agente(raiz, atual["kernel_boot_unix"], True)
+            atual["agente"] = ler(provas / "medir-pausa.json")
             assert atual["agente"]["instancia"] != anterior["agente"]["instancia"]
             assert atual["agente"]["receptor_tls"]["total"] > anterior["agente"]["receptor_tls"]["total"]
         api.write(provas / "reabertura-pausada.json", atual)
@@ -257,7 +267,7 @@ def executar_no_perfil(raiz, etapa, interromper=None):
         atual.update(recibo_sha256=resultado["recibo"]["sha256"],eventos_de_aplicacao=1,efeitos_no_episodio_fora_da_ordem=0)
         if testa_agente:
             anterior_agente = ler(provas / "reabertura-pausada.json")["agente"]
-            atual["agente"] = evidencia_agente(raiz, atual["kernel_boot_unix"], False)
+            atual["agente"] = ler(provas / "medir-ativo.json")
             assert atual["agente"]["instancia"] not in (anterior["agente"]["instancia"], anterior_agente["instancia"])
             assert atual["agente"]["receptor_tls"]["total"] > anterior_agente["receptor_tls"]["total"]
         api.write(provas / "resultado-desligamento.json", {"primeiro_boot":anterior["primeiro_boot"],

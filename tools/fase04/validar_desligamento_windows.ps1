@@ -66,15 +66,19 @@ try {
     Motor run -d --isolation=hyperv --memory 3g --name $nome @montagens --add-host ("${hostDeEnsaio}:" + $ipReceptor) --env NODE_EXTRA_CA_CERTS=C:\Ensaio\ensaio.crt --env EXEMPLA_PS03_COM_AGENTE=1 --env EXEMPLA_CONVIDADO_PS03=HYPERV --env EXEMPLA_VALIDACAO_MCP_NATIVO=1 --env PYTHONUTF8=1 --env PYTHONDONTWRITEBYTECODE=1 $imagem ping.exe -t 127.0.0.1
     if ((Motor inspect --format '{{.HostConfig.Isolation}}' $nome).Trim() -ne 'hyperv') {throw 'O convidado precisa de kernel próprio.'}
     Motor exec $nome $pythonConvidado -X utf8 -B C:\Ensaio\distribuicao\instalacao.py instalar --raiz C:\Lab\Perfil --python $pythonConvidado
+    $prova.etapa = 'Configurar a credencial descartável do agente pela entrada do instalador'
+    Motor exec $nome $pythonConvidado -X utf8 -B $fixture configurar-agente
     $prova.etapa = 'Preparar a demanda elegível apenas depois da retomada'
     Motor exec $nome $pythonConvidado -X utf8 -B $fixture preparar
     Abrir-Painel
+    Motor exec $nome $pythonConvidado -X utf8 -B $fixture medir-inicial
     Motor exec $nome $pythonConvidado -X utf8 -B $fixture sinal-inicial
     $prova.etapa = 'Desligar em pausa, religar e reabrir pelo atalho'
     $prova.fotografia_em_pausa = (Motor exec $nome cmd.exe /d /c type C:\Lab\Validacao\controle-do-teste.json | Out-String | ConvertFrom-Json).primeiro_boot
     Motor stop --time 5 $nome
     Motor start $nome
     Abrir-Painel
+    Motor exec $nome $pythonConvidado -X utf8 -B $fixture medir-pausa
     Motor exec $nome $pythonConvidado -X utf8 -B $fixture reabertura-pausada
     $prova.etapa = 'Aguardar efeito persistido enquanto a aplicação conserva o mutex'
     Motor exec -d $nome $pythonConvidado -X utf8 -B $fixture cortar-ativo
@@ -91,6 +95,7 @@ try {
     Motor kill $nome
     Motor start $nome
     Abrir-Painel
+    Motor exec $nome $pythonConvidado -X utf8 -B $fixture medir-ativo
     Motor exec $nome $pythonConvidado -X utf8 -B $fixture reabertura-ativa
     $prova.ciclos = (Motor exec $nome cmd.exe /d /c type C:\Lab\Validacao\resultado-desligamento.json | Out-String | ConvertFrom-Json)
     $prova.resultado = 'PASSOU'
