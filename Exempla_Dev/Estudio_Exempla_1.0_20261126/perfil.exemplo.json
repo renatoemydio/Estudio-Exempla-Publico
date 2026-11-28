@@ -1,0 +1,15 @@
+{
+  "ambiente": "HOMOLOGACAO",
+  "dados": "99_Work/01_Controle/Estudio",
+  "espelho": "Espelho_Simulado",
+  "protocolo_apresentacao": 2,
+  "recursos": {
+    "python_imagem": "runtime/imagem/python.exe",
+    "processamento": "recursos/processamento_config.json",
+    "workflow": "recursos/workflow.json",
+    "workflow_sha256": "preencher_com_o_sha256_da_revisao_validada",
+    "comfy_raiz": "recursos/ComfyUI",
+    "comfy_python": "recursos/ComfyUI/.venv/Scripts/python.exe",
+    "comfy_modelos": "recursos/modelos.yaml"
+  }
+}

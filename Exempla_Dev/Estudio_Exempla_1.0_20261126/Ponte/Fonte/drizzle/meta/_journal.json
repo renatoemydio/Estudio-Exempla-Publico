@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1794948000000,
+      "tag": "0000_ponte_movel",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795012000000,
+      "tag": "0001_inventarios",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795466100000,
+      "tag": "0002_operation_subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795709700000,
+      "tag": "0003_intercambio",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795718400000,
+      "tag": "0004_reentrega",
+      "breakpoints": true
+    }
+  ]
+}

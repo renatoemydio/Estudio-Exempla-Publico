@@ -1,0 +1,10 @@
+{
+  "name": "exempla-controle-privado",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-mobile.mjs",
+    "test": "node --test testes/ponte-local.test.mjs testes/intercambio.test.mjs testes/materiais.test.mjs"
+  }
+}

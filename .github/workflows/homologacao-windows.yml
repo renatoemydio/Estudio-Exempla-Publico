@@ -1,0 +1,74 @@
+name: Homologação Windows R6
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  identidades:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Baixar e conferir o ZIP e o manifesto públicos
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ref = Get-Content -Raw -LiteralPath 'docs/distribuicao.json' | ConvertFrom-Json
+          $env:TAG_CANDIDATA = $ref.tag
+          $env:SHA_CANDIDATA = $ref.zip_sha256
+          "SHA_CANDIDATA=$($ref.zip_sha256)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          gh release download $env:TAG_CANDIDATA --repo $env:GITHUB_REPOSITORY --pattern 'Estudio-Exempla-1.0-candidata.zip' --dir $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { throw 'Falha no download da candidata' }
+          $zip = Join-Path $env:RUNNER_TEMP 'Estudio-Exempla-1.0-candidata.zip'
+          if ((Get-FileHash -LiteralPath $zip).Hash -ne $env:SHA_CANDIDATA) { throw 'SHA do ZIP divergente' }
+          Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $env:RUNNER_TEMP 'distribuicao')
+          $manifesto = Join-Path $env:RUNNER_TEMP 'distribuicao/MANIFESTO_PROGRAMA.json'
+          if ((Get-FileHash -LiteralPath $manifesto).Hash -ne $ref.manifesto_sha256) { throw 'SHA do manifesto divergente' }
+      - name: Exercitar DPAPI entre duas contas do Windows isolado
+        shell: pwsh
+        run: tools/fase04/validar_identidades_windows.ps1
+      - name: Guardar resultado saneado
+        uses: actions/upload-artifact@v4
+        with:
+          name: prova-identidades-windows
+          path: ${{ runner.temp }}/prova-identidades.json
+          if-no-files-found: error
+      - name: Verificar se o executor consegue ligar um convidado isolado
+        shell: pwsh
+        run: tools/fase04/sondar_vm_windows.ps1
+      - name: Guardar capacidade observada do hipervisor
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonda-vm-windows
+          path: ${{ runner.temp }}/prova-sonda-vm.json
+          if-no-files-found: error
+      - uses: actions/setup-python@v5
+        id: python
+        with:
+          python-version: '3.10'
+      - name: Desligar o Windows convidado em pausa e durante uma aplicação
+        shell: pwsh
+        run: tools/fase04/validar_desligamento_windows.ps1
+      - name: Guardar resultado dos boots e da reconciliação
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desligamento-windows
+          path: ${{ runner.temp }}/prova-desligamento.json
+          if-no-files-found: warn
+      - name: Repetir os cortes no disco de sistema do próprio convidado
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        shell: pwsh
+        run: tools/fase04/validar_desligamento_windows.ps1 -DiscoDoSistema
+      - name: Guardar o diagnóstico do disco de sistema
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desligamento-windows-sistema
+          path: ${{ runner.temp }}/prova-desligamento-sistema.json
+          if-no-files-found: warn

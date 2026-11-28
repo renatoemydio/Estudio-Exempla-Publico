@@ -1,0 +1,21 @@
+{
+  "apps": "./.app.json",
+  "interface": {
+    "capabilities": [],
+    "category": "Other",
+    "defaultPrompt": null,
+    "developerName": "App developer",
+    "displayName": "Est\u00fadio Exempla \u2014 Controle privado",
+    "longDescription": "Conex\u00e3o privada com o Est\u00fadio local para acompanhamento e decis\u00f5es humanas.",
+    "shortDescription": "Conex\u00e3o privada com o Est\u00fadio local para acompanhamento e decis\u00f5es humanas.",
+    "websiteURL": "https://estudio.example.invalid"
+  },
+  "name": "dev-exempla-local",
+  "version": "1.0.1",
+  "description": "Conex\u00e3o privada com o Est\u00fadio local para acompanhamento e decis\u00f5es humanas.",
+  "author": {
+    "name": "App developer"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

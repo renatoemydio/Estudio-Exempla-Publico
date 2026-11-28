@@ -1,0 +1,48 @@
+{
+  "anterior": {
+    "acompanhamento_producao.py": "0a73d261bc0e0def76bad5f9a2bf75e47e469e48da91a03c260362dfeba3b27a",
+    "ambiente_execucao.py": "12cfb3fc5b359013913b9204688efc3d309effa956c565fd4e71cc0264c63d59",
+    "auditoria_de_cena.py": "65a0acaab701e853fd8697dbebeebdc89fd5cbedfbfa629037615fd65ab6ce3c",
+    "COMPILAR.ps1": "df65029e2a38f47f8bda29b821161430adbea0f08faac61d0375ac4c7893163d",
+    "COMPILAR_PAINEL.ps1": "d6c3662bf77e5dce9203fcf4ab83ba6891ce9738198f2f785c7a04c2b92ef550",
+    "controle_operador.py": "193209d94ca59075b72d3a82d6b47a77d1bedcc080753b899bcf58f0c4357ade",
+    "Estudio_Exempla.exe": "5e22bfdeca767d1d59f744401b99448dbd5bed87cc96ef92af9ac740600f987f",
+    "Estudio_Exempla_Core_v0.30.exe": "cbfaa73373f6cd394e6f2415b91dac1e83d29cbe3f19cce25673d2aa4c380d9b",
+    "Estudio_Exempla_Core_v0.40.exe": "4bdbacc9e9563ef415d30f7f96679b0e1fced720b411e3cb650a66c7060c407f",
+    "Estudio_Exempla_Core_v0.50.exe": "d5434ef04b762ba4242fabc590629f70bd866187ad115362149adc19f74c5fb1",
+    "Estudio_Exempla_Core_v0.51.exe": "594bbefee1319cf9ef881f0dec2bc43dc9ad8d56bfbd0d4f0d7af76b8a76314d",
+    "Estudio_Exempla_Painel.exe": "86e44c18649fa231969ea71e50f000c6c06b03b6ac89691379e5c692eb2339dd",
+    "estudio_v052.py": "b442d8c46fc5e5ba0e89641855c667f319158cbfe589a0e5de543e762a5ab851",
+    "estudio_v053.py": "f550073a3bdc664be16a7534297621234053e9565237122c53f2e2f912817497",
+    "estudio_v054.py": "da92a06141660dc74c24b9fc831803a087727240199bb4dd7cd7ccf67fd5ccca",
+    "gpu_global_lock.py": "7de8387e482ca7b8a8cfcc2aeef17d2e1cfc99efea0725969f5bc673ae5c26c0",
+    "isolamento_validacao.py": "f6e4cc11e33c29ac98b776021e1ba185e9efbc1e7fcf7d1b86f63d4179cbfa72",
+    "Launcher.cs": "a30116be98d4c6844bf72d2b82c673c9f69436f17e6c85f37fc85a08a81a582e",
+    "lote_audiovisual.py": "8a239b5228bd48cf2523432d3cd510fba6b8ff24f26f9b9066b554421d87d590",
+    "node-executavel.txt": "e2411d395bf71b1dde81b3fb5fb34c428616f901163eea529f500211a54db1b6",
+    "Painel.cs": "d200d5f0f0002a2ee6e937a5077832e66c1f10906f6d6880a7a23bb2b3bdba7c",
+    "projetos_exempla.py": "e825ac6efe8b09af51b4a74e1450faae3404c94d210819b00f52d214dcf6ba96",
+    "qwen_config.py": "677ac05b65460d2c09b20fe7d1e28e9a227aea92527c2d16e8be41e3cf63db17",
+    "qwen_process_job.py": "283bd9792b072cd5b52a36f6d46d8bfc3fedf9f99c94b9d6ecb19608bbd3a952",
+    "qwen_tts_adapter.py": "2942d4bd581c026b986612e773d7cbaa1d62da64d99a6aae5861bd932e887c02",
+    "qwen_worker.py": "415eeb55f7d537fad98710abeb2099740e7205a435350c301b826534c4fe0748",
+    "README.md": "954cb8458d4229b091fc906f2da574e9ce5753b8f7f991652c35c026649d4fdf",
+    "revisao_audiovisual.py": "a432c8a85260a5a64c813f28bd8b8c594c9bce3a3e60bf111669c641628d2097",
+    "test_controle_operador.py": "b36b61099d5a0524bb4ec3c080cc4ea80454bdb0bea3467a65c0b06f463b77a0",
+    "test_ponte_producao.py": "abf25583fc8d7d446fa08bff1af52824934d195c3aa9a9c7503bda37a95ee5ec",
+    "trabalhador_audiovisual.py": "8decfaf3e3e5b3a6147d15216cf842afd2309e122e8dbb50895850d79c727280",
+    "VERSAO_CONSOLIDADA.json": "70e71696580886ef069d8e06c3fbb6445197a51156763f7faaa82e871ddf7a39",
+    "workers_qwen.exemplo.json": "3491ae099d3c2785c540d57cdf67bd0105cbc520559f45e57a4a864dadda5ebd"
+  },
+  "agente_ponte": {
+    "anterior": {
+      "configurar-credencial.mjs": "7edc66b73a5057384890dcfe231fde49702c344c27aa056e64565eef86ec2f9e",
+      "inventario-acervo.mjs": "a49b72e7d033bc003e338f679566f095e9b692cd78ca79f26f6191f4969c6b79",
+      "inventory-agent.mjs": "38a55f36412411ce8497829274a8cdef60ce63da535aefee8a9bb91df22e7921",
+      "ler-credencial.ps1": "58b8d241a815afc3d6004189515b5b2b64e33a14e8a1197fd9a06a3f41ac9833",
+      "local-agent.mjs": "6faa9f4bfd3844dfd978424038e34ba380e71ed23d4870755559fefb6c85eb1b",
+      "proteger-credencial.ps1": "176107968b35eed068ebfdee974d15a5830e6920305b56b3c951007e79ff3ad9",
+      "solicitar-inventario.mjs": "48e1bce042b75a4564782deca933e062c6e52471de8a82c886f1efb701d7360e"
+    }
+  }
+}

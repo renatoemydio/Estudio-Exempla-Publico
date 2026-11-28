@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dev-exempla-local",
+  "version": "1.0.1",
+  "description": "Conexão privada com o Estúdio local para acompanhamento e decisões humanas.",
+  "author": {
+    "name": "App developer"
+  },
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "capabilities": [],
+        "category": "Other",
+        "defaultPrompt": null,
+        "developerName": "App developer",
+        "displayName": "Estúdio Exempla — Controle privado",
+        "longDescription": "Conexão privada com o Estúdio local para acompanhamento e decisões humanas.",
+        "shortDescription": "Conexão privada com o Estúdio local para acompanhamento e decisões humanas.",
+        "websiteURL": "https://estudio.example.invalid"
+      }
+    }
+  }
+}

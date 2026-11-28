@@ -1,0 +1,302 @@
+{
+  "OP-01": {
+    "classe": "O",
+    "requisito": "Abrir o Estúdio pela entrada habitual e identificar cada processo e versão."
+  },
+  "OP-02": {
+    "classe": "O",
+    "requisito": "Fechar a janela, reabri-la e encerrar o aplicativo de forma controlada."
+  },
+  "OP-03": {
+    "classe": "O",
+    "requisito": "Mostrar serviço disponível, trabalho efetivo, espera e impedimento pela causa."
+  },
+  "OP-04": {
+    "classe": "O",
+    "requisito": "Mostrar a condição de cada conexão com o ChatGPT."
+  },
+  "OP-05": {
+    "classe": "O",
+    "requisito": "Exibir fila, prioridade e progresso físico por episódio e cena."
+  },
+  "OP-06": {
+    "classe": "O",
+    "requisito": "Inventariar episódios em produção e publicados sem modificar o acervo."
+  },
+  "OP-07": {
+    "classe": "O",
+    "requisito": "Pausar e retomar pelo painel com revisão persistida."
+  },
+  "OP-08": {
+    "classe": "O",
+    "requisito": "Pausar e retomar por comando expresso no ChatGPT."
+  },
+  "OP-09": {
+    "classe": "O",
+    "requisito": "Liberar efetivamente a GPU durante a pausa."
+  },
+  "OP-10": {
+    "classe": "O",
+    "requisito": "Executar ordens por quantidade, prioridade, destino e alcance."
+  },
+  "OP-11": {
+    "classe": "O",
+    "requisito": "Diagnosticar falta de avanço e falhas de trabalho."
+  },
+  "CM-01": {
+    "classe": "O",
+    "requisito": "Servir o contrato local no Desktop e identificar sua versão."
+  },
+  "CM-02": {
+    "classe": "O",
+    "requisito": "Identificar e persistir a demanda e sua revisão na origem."
+  },
+  "CM-03": {
+    "classe": "O",
+    "requisito": "Encaminhar trabalho intelectual e editorial com contexto utilizável."
+  },
+  "CM-04": {
+    "classe": "O",
+    "requisito": "Entregar os próprios materiais em condição de exame."
+  },
+  "CM-05": {
+    "classe": "O",
+    "requisito": "Receber, validar e aplicar respostas identificadas."
+  },
+  "CM-06": {
+    "classe": "O",
+    "requisito": "Distinguir recebimento, apresentação, resposta e aplicação."
+  },
+  "CM-07": {
+    "classe": "O",
+    "requisito": "Tratar expiração, substituição e resposta atrasada."
+  },
+  "CM-08": {
+    "classe": "O",
+    "requisito": "Recuperar interrupção e limitar tentativas de aplicação."
+  },
+  "CM-09": {
+    "classe": "O",
+    "requisito": "Impedir duplicidade entre Desktop, Web e Drive."
+  },
+  "CM-10": {
+    "classe": "O",
+    "requisito": "Restringir acesso privado a operação, inventário e revisões."
+  },
+  "CM-11": {
+    "classe": "O",
+    "requisito": "Entregar aviso editorial na conversa do ChatGPT inscrita para esse fim."
+  },
+  "CM-12": {
+    "classe": "O",
+    "requisito": "Oferecer contingência por espelho Drive e consumidor agendado."
+  },
+  "CM-13": {
+    "classe": "O",
+    "requisito": "Operar no Desktop, na Web e no percurso previsto para Gepeto."
+  },
+  "CM-14": {
+    "classe": "O",
+    "requisito": "Comunicar mudanças que exigem atenção e conservar pendências."
+  },
+  "ED-01": {
+    "classe": "O",
+    "requisito": "Selecionar ideia, linha, fonte e direção coerentes com o projeto."
+  },
+  "ED-02": {
+    "classe": "O",
+    "requisito": "Pesquisar e verificar fontes na extensão exigida pela linha."
+  },
+  "ED-03": {
+    "classe": "O",
+    "requisito": "Produzir roteiro pronunciável e auditar causalidade e escuta."
+  },
+  "ED-04": {
+    "classe": "O",
+    "requisito": "Aplicar os checkpoints do modo assistido."
+  },
+  "ED-05": {
+    "classe": "O",
+    "requisito": "Aplicar os checkpoints do modo direto."
+  },
+  "ED-06": {
+    "classe": "O",
+    "requisito": "Aplicar os dois portões normais do semiautônomo."
+  },
+  "ED-07": {
+    "classe": "O",
+    "requisito": "Manter o dossiê executivo integral como fonte viva do episódio."
+  },
+  "ED-08": {
+    "classe": "O",
+    "requisito": "Preparar material textual de publicação e respeitar seu escopo."
+  },
+  "ED-09": {
+    "classe": "C",
+    "requisito": "Registrar análise pós-publicação quando solicitada e houver dados."
+  },
+  "AV-01": {
+    "classe": "O",
+    "requisito": "Executar o preflight da produção local e reservar código de episódio."
+  },
+  "AV-02": {
+    "classe": "O",
+    "requisito": "Abrir os ramos visual e de áudio a partir do texto consolidado conforme o modo."
+  },
+  "AV-03": {
+    "classe": "O",
+    "requisito": "Decupar integralmente e construir o mapa de montagem."
+  },
+  "AV-04": {
+    "classe": "O",
+    "requisito": "Gerar a Ordem Mestre e os lotes de continuidade."
+  },
+  "AV-05": {
+    "classe": "O",
+    "requisito": "Gerar e persistir uma imagem individual por tentativa."
+  },
+  "AV-06": {
+    "classe": "O",
+    "requisito": "Auditar semântica, estilo e continuidade pela imagem e contexto."
+  },
+  "AV-07": {
+    "classe": "O",
+    "requisito": "Auditar o arquivo salvo e normalizar masters."
+  },
+  "AV-08": {
+    "classe": "O",
+    "requisito": "Retrabalhar apenas o necessário e conservar as tentativas."
+  },
+  "AV-09": {
+    "classe": "O",
+    "requisito": "Montar a prancha numerada a partir da sequência persistida."
+  },
+  "AV-10": {
+    "classe": "O",
+    "requisito": "Gerar áudio local ou receber áudio externo conforme a ordem."
+  },
+  "AV-11": {
+    "classe": "O",
+    "requisito": "Alinhar verbal e temporalmente ao MP3 canônico."
+  },
+  "AV-12": {
+    "classe": "O",
+    "requisito": "Gerar SRT legível, sincronizado com a voz."
+  },
+  "AV-13": {
+    "classe": "O",
+    "requisito": "Montar prévia e renderizar a exportação autorizada."
+  },
+  "AV-14": {
+    "classe": "O",
+    "requisito": "Recompor derivados após mudança verbal, temporal ou visual."
+  },
+  "AV-15": {
+    "classe": "O",
+    "requisito": "Conferir a convergência antes de fechar o pacote."
+  },
+  "AV-16": {
+    "classe": "O",
+    "requisito": "Organizar, inventariar e entregar a pasta canônica."
+  },
+  "AV-17": {
+    "classe": "O",
+    "requisito": "Entregar ZIP quando o modo ou a ordem o exigir."
+  },
+  "AV-18": {
+    "classe": "C",
+    "requisito": "Fornecer projeto MLT reabrível quando o percurso Shotcut for oferecido."
+  },
+  "HU-01": {
+    "classe": "O",
+    "requisito": "Apresentar o checkpoint e seu alcance antes de colher a decisão."
+  },
+  "HU-02": {
+    "classe": "O",
+    "requisito": "Registrar aprovação, reprovação ou solicitação de alteração."
+  },
+  "HU-03": {
+    "classe": "O",
+    "requisito": "Vincular decisão aos bytes examinados e lidar com revogação."
+  },
+  "HU-04": {
+    "classe": "O",
+    "requisito": "Continuar automaticamente só as etapas abrangidas pela ordem."
+  },
+  "HU-05": {
+    "classe": "O",
+    "requisito": "Impedir que simulação gere registro humano de produção."
+  },
+  "HU-06": {
+    "classe": "O",
+    "requisito": "Preservar decisões antigas e restrições particulares."
+  },
+  "PS-01": {
+    "classe": "O",
+    "requisito": "Separar programa, dados, episódios e estado persistente."
+  },
+  "PS-02": {
+    "classe": "O",
+    "requisito": "Retomar do último efeito confirmado após queda de processo."
+  },
+  "PS-03": {
+    "classe": "O",
+    "requisito": "Retomar após desligamento do computador."
+  },
+  "PS-04": {
+    "classe": "O",
+    "requisito": "Manter consistência entre arquivos, banco e recibos."
+  },
+  "PS-05": {
+    "classe": "O",
+    "requisito": "Detectar edição concorrente e restringir escrita e limpeza."
+  },
+  "PS-06": {
+    "classe": "O",
+    "requisito": "Rastrear materiais, decisões e pendências reconstruíveis."
+  },
+  "PS-07": {
+    "classe": "O",
+    "requisito": "Conciliar submissão de mídia de resultado incerto."
+  },
+  "PS-08": {
+    "classe": "O",
+    "requisito": "Recuperar estado de backup preservando histórico posterior."
+  },
+  "IN-01": {
+    "classe": "O",
+    "requisito": "Compilar de forma reproduzível todos os componentes próprios necessários."
+  },
+  "IN-02": {
+    "classe": "O",
+    "requisito": "Eliminar a dependência opaca obrigatória do Go 0.51 preservando seu contrato."
+  },
+  "IN-03": {
+    "classe": "O",
+    "requisito": "Provisionar dependências externas e perfis de execução."
+  },
+  "IN-04": {
+    "classe": "O",
+    "requisito": "Configurar credenciais e proteger dados privados."
+  },
+  "IN-05": {
+    "classe": "O",
+    "requisito": "Instalar e abrir em Windows limpo por procedimento documentado."
+  },
+  "IN-06": {
+    "classe": "O",
+    "requisito": "Atualizar coordenadamente programa, agente e contratos Web."
+  },
+  "IN-07": {
+    "classe": "O",
+    "requisito": "Reverter versão preservando dados e decisões mais recentes."
+  },
+  "IN-08": {
+    "classe": "O",
+    "requisito": "Diagnosticar falhas e documentar operação e manutenção."
+  },
+  "IN-09": {
+    "classe": "O",
+    "requisito": "Vincular a aceitação e a entrega ao pacote efetivamente testado."
+  }
+}

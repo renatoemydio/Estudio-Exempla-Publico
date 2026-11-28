@@ -1,0 +1,194 @@
+{
+  "61": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "62": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "steps": 20,
+      "width": 576,
+      "height": 1024
+    }
+  },
+  "66": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 576,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "67": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": [
+        "71",
+        0
+      ]
+    }
+  },
+  "70": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux-2-klein-base-4b-fp8.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "71": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "flux2",
+      "device": "cpu"
+    }
+  },
+  "72": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "1003": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "A matte red cube on a neutral grey table.",
+      "clip": [
+        "71",
+        0
+      ]
+    }
+  },
+  "1006": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "model": [
+        "70",
+        0
+      ],
+      "positive": [
+        "1023",
+        0
+      ],
+      "negative": [
+        "1024",
+        0
+      ],
+      "cfg": 5
+    }
+  },
+  "1007": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 17
+    }
+  },
+  "1008": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "1007",
+        0
+      ],
+      "guider": [
+        "1006",
+        0
+      ],
+      "sampler": [
+        "61",
+        0
+      ],
+      "sigmas": [
+        "62",
+        0
+      ],
+      "latent_image": [
+        "66",
+        0
+      ]
+    }
+  },
+  "1009": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "1008",
+        0
+      ],
+      "vae": [
+        "72",
+        0
+      ]
+    }
+  },
+  "1010": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "1009",
+        0
+      ],
+      "filename_prefix": "Exempla_Ensaio"
+    }
+  },
+  "1020": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "referencia.png"
+    }
+  },
+  "1021": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "image": [
+        "1020",
+        0
+      ],
+      "megapixels": 0.5625,
+      "resolution_steps": 1,
+      "upscale_method": "nearest-exact"
+    }
+  },
+  "1022": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "1021",
+        0
+      ],
+      "vae": [
+        "72",
+        0
+      ]
+    }
+  },
+  "1023": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "1003",
+        0
+      ],
+      "latent": [
+        "1022",
+        0
+      ]
+    }
+  },
+  "1024": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "67",
+        0
+      ],
+      "latent": [
+        "1022",
+        0
+      ]
+    }
+  }
+}

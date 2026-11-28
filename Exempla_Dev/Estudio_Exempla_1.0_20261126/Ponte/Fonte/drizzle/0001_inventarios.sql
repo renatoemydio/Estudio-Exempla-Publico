@@ -1,0 +1,7 @@
+CREATE TABLE inventories (
+  id TEXT PRIMARY KEY,
+  sha256 TEXT NOT NULL,
+  bytes INTEGER NOT NULL,
+  created INTEGER NOT NULL,
+  expires INTEGER NOT NULL
+);
