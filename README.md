@@ -1,5 +1,9 @@
 # Estúdio Exempla · R6 pública
 
+Este repositório é o laboratório auxiliar de compilação e testes. O código oficial, as correções e a matriz de aceite da versão 1.0 são mantidos no repositório privado. A equipe registra ali a origem de cada arquivo exportado e confronta os hashes antes de aproveitar um resultado público. As versões R6 desta página identificam os componentes saneados que podem ser recompilados publicamente.
+
+O workflow manual desta branch usa somente os ativos da pré-release pública identificada em `docs/distribuicao.json`. O pacote, o manifesto e os resultados têm hashes próprios. O teste usa duas identidades sintéticas e desliga apenas os convidados Hyper-V do executor descartável. Achados de regressão voltam à engenharia privada com a execução, o componente afetado e o resultado da contraprova.
+
 Esta edição permite compilar e testar em Windows o coordenador do Estúdio, os núcleos Go, o iniciador, o painel, os trabalhadores e a ponte. A distribuição abre com uma fila de homologação pausada. Os 75 requisitos da versão 1.0 estão em [docs/requisitos.json](docs/requisitos.json).
 
 ## Instalar em Windows
