@@ -27,3 +27,7 @@ Para testar grupos funcionais em perfis temporários, execute `py -3.10 -B tools
 [Resultados da revisão 2 e hashes dos artefatos de prova](docs/HOMOLOGACAO-WINDOWS-R6.json). O teste do disco de sistema reproduziu uma falha na primeira edição pública. A revisão 2 passou nas duas variantes de armazenamento e na proteção de credenciais entre contas Windows.
 
 A R6 pública tem histórico e hashes de compilação próprios. O aceite da versão 1.0 exige homologação integral.
+
+## Documentação editorial e operacional do Exempla
+
+A [base documental do Exempla](docs/exempla/README.md) reúne as dez fontes integrais v5.5 do Projeto ChatGPT, com índice, hierarquia de fontes e orientação para consulta por outros chats. Para começar uma conversa fora do Projeto, use [Iniciar um chat](docs/exempla/INICIAR-CHAT.md). Para relacionar a metodologia aos requisitos e componentes do programa, consulte o [Mapa de operação e engenharia](docs/exempla/OPERACAO-E-ENGENHARIA.md). Esta publicação documental não altera a condição de laboratório auxiliar do repositório nem o estado operacional da instalação.
